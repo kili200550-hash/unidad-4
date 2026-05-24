@@ -3,10 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Mejora continua</title>
-
+<title>Mejora continua: ajustes estratégicos en el perfil</title>
 <style>
-
 :root{
 --bg:#eff2fb;
 --ink:#16213d;
@@ -14,717 +12,420 @@
 --violet:#a596ff;
 --pink:#eb96ff;
 --green:#55c7a2;
+--red:#ff8b8b;
 --shadow:0 18px 45px rgba(22,33,61,.12);
 }
-
-*{
-box-sizing:border-box;
-}
-
-body{
-margin:0;
-font-family:Inter, Arial, sans-serif;
-background:radial-gradient(circle at top left,#ffffff 0%,var(--bg) 45%,#e7eafe 100%);
-color:var(--ink);
-
-overflow-x:hidden;
-overflow-y:auto;
-}
-
-.app{
-width:100vw;
-min-height:100vh;
-position:relative;
-overflow:hidden;
-}
-
-/* TOPBAR */
-
-.topbar{
-position:fixed;
-top:18px;
-left:24px;
-right:24px;
-z-index:999;
-
-display:flex;
-align-items:center;
-gap:18px;
-}
-
-.brand{
-font-weight:800;
-background:rgba(255,255,255,.75);
-padding:10px 16px;
-border-radius:999px;
-box-shadow:0 6px 20px rgba(22,33,61,.08);
-}
-
-.progressTrack{
-height:10px;
-flex:1;
-background:rgba(255,255,255,.8);
-border-radius:999px;
-overflow:hidden;
-}
-
-.progressFill{
-height:100%;
-width:0%;
-background:linear-gradient(90deg,var(--violet),var(--pink));
-transition:.4s;
-}
-
-.counter{
-font-weight:700;
-background:rgba(255,255,255,.75);
-padding:10px 14px;
-border-radius:999px;
-}
-
-/* SLIDES */
-
-.stage{
-display:flex;
-transition:transform .7s cubic-bezier(.22,1,.36,1);
-}
-
-.slide{
-min-width:100vw;
-min-height:100vh;
-
-padding:120px 78px 120px;
-
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:40px;
-align-items:center;
-}
-
-.kicker{
-display:inline-block;
-padding:10px 14px;
-background:#fff;
-border-radius:999px;
-font-size:14px;
-font-weight:700;
-box-shadow:0 8px 24px rgba(22,33,61,.08);
-}
-
-h1{
-font-size:54px;
-line-height:1.05;
-margin:18px 0;
-}
-
-h2{
-font-size:42px;
-line-height:1.1;
-margin-bottom:18px;
-}
-
-h3{
-font-size:24px;
-}
-
-p{
-font-size:18px;
-line-height:1.6;
-color:var(--muted);
-}
-
-.lead{
-font-size:22px;
-}
-
-/* CARDS */
-
-.card,
-.tile,
-.softPanel{
-background:white;
-border-radius:28px;
-padding:24px;
-box-shadow:var(--shadow);
-}
-
-.grid3{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:18px;
-margin-top:24px;
-}
-
-.grid2{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:18px;
-margin-top:24px;
-}
-
-.tile{
-transition:.3s;
-}
-
-.tile:hover{
-transform:translateY(-5px);
-}
-
-.icon{
-font-size:40px;
-display:block;
-margin-bottom:12px;
-}
-
-.small{
-font-size:15px;
-line-height:1.5;
-}
-
-/* AVATAR */
-
-.visual{
-display:flex;
-justify-content:center;
-align-items:center;
-}
-
-.avatarWrap{
-position:relative;
-width:360px;
-height:420px;
-}
-
-.avatar{
-position:absolute;
-bottom:0;
-left:50%;
-transform:translateX(-50%);
-
-width:240px;
-height:300px;
-
-border-radius:120px 120px 40px 40px;
-
-background:linear-gradient(180deg,#fff,#f5f6ff);
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-font-size:110px;
-
-box-shadow:var(--shadow);
-
-animation:float 3s ease-in-out infinite;
-}
-
-@keyframes float{
-50%{
-transform:translate(-50%,-10px);
-}
-}
-
-.bubble{
-position:absolute;
-background:white;
-padding:14px 18px;
-border-radius:22px;
-box-shadow:var(--shadow);
-font-size:14px;
-font-weight:700;
-max-width:220px;
-}
-
-.bubble.one{
-left:-10px;
-top:50px;
-}
-
-.bubble.two{
-right:-20px;
-top:180px;
-}
-
-.bubble.three{
-left:0;
-bottom:60px;
-}
-
-/* HOTSPOTS */
-
-.hotspotArea{
-position:relative;
-width:560px;
-height:390px;
-
-background:white;
-
-border-radius:32px;
-
-padding:24px;
-
-box-shadow:var(--shadow);
-}
-
-.mockCv{
-height:100%;
-border-radius:22px;
-background:#f8f9ff;
-padding:20px;
-}
-
-.line{
-height:12px;
-background:#dfe4f6;
-border-radius:999px;
-margin:14px 0;
-}
-
-.line.w70{width:70%;}
-.line.w50{width:50%;}
-.line.w85{width:85%;}
-
-.hotspot{
-position:absolute;
-width:34px;
-height:34px;
-border-radius:50%;
-
-background:var(--violet);
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-color:white;
-font-weight:900;
-
-cursor:pointer;
-
-animation:pulse 1.7s infinite;
-}
-
-@keyframes pulse{
-50%{
-box-shadow:0 0 0 14px rgba(165,150,255,.15);
-}
-}
-
-/* BUTTONS */
-
-button{
-border:none;
-padding:14px 20px;
-border-radius:999px;
-cursor:pointer;
-
-font-weight:800;
-
-background:var(--ink);
-color:white;
-
-transition:.25s;
-}
-
-button:hover{
-transform:translateY(-2px);
-}
-
-.secondary{
-background:white;
-color:var(--ink);
-}
-
-.ghost{
-background:#f2f3ff;
-color:var(--ink);
-}
-
-/* NAV */
-
-.nav{
-position:fixed;
-left:24px;
-right:24px;
-bottom:24px;
-
-display:flex;
-justify-content:space-between;
-
-z-index:999;
-}
-
-/* MODAL */
-
-.modal{
-position:fixed;
-inset:0;
-
-background:rgba(22,33,61,.45);
-
-display:none;
-
-justify-content:center;
-align-items:center;
-
-z-index:9999;
-}
-
-.modal.active{
-display:flex;
-}
-
-.modalBox{
-width:min(600px,90vw);
-
-background:white;
-
-padding:30px;
-
-border-radius:30px;
-
-box-shadow:0 30px 80px rgba(22,33,61,.28);
-}
-
-/* RESPONSIVE */
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;font-family:Inter,Arial,sans-serif;background:radial-gradient(circle at top left,#ffffff 0%,var(--bg) 45%,#e7eafe 100%);color:var(--ink);overflow:hidden}
+.app{width:100vw;height:100dvh;position:relative;overflow:hidden}
+.topbar{position:fixed;top:18px;left:24px;right:24px;z-index:999;display:flex;align-items:center;gap:18px}
+.brand,.counter{font-weight:800;background:rgba(255,255,255,.82);padding:10px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(22,33,61,.08)}
+.counter{color:var(--muted)}
+.progressTrack{height:10px;flex:1;background:rgba(255,255,255,.85);border-radius:999px;overflow:hidden}
+.progressFill{height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--pink));transition:.4s}
+.stage{height:100%;display:flex;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.slide{min-width:100vw;height:100dvh;padding:105px 78px 105px;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;overflow-y:auto}
+.kicker{display:inline-block;padding:10px 14px;background:#fff;border-radius:999px;font-size:14px;font-weight:800;color:var(--muted);box-shadow:0 8px 24px rgba(22,33,61,.08)}
+h1{font-size:54px;line-height:1.05;margin:18px 0;letter-spacing:-1.5px}
+h2{font-size:42px;line-height:1.1;margin:14px 0 18px;letter-spacing:-1px}
+h3{font-size:23px;margin:0 0 10px}
+p{font-size:18px;line-height:1.55;color:var(--muted);margin:0 0 16px}
+.lead{font-size:22px;color:#435174}
+.card,.tile,.softPanel{background:rgba(255,255,255,.92);border-radius:28px;padding:24px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.7)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:24px}
+.tile{transition:.25s;min-height:145px}
+.tile:hover{transform:translateY(-5px)}
+.icon{font-size:40px;display:block;margin-bottom:12px}
+.small{font-size:15px;line-height:1.45}
+.visual{display:flex;justify-content:center;align-items:center;min-height:390px}
+.avatarWrap{position:relative;width:360px;height:420px}
+.avatar{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:240px;height:300px;border-radius:120px 120px 40px 40px;background:linear-gradient(180deg,#fff,#f5f6ff);display:flex;justify-content:center;align-items:center;font-size:110px;box-shadow:var(--shadow);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translate(-50%,-10px)}}
+.bubble{position:absolute;background:#fff;padding:14px 18px;border-radius:22px;box-shadow:var(--shadow);font-size:14px;font-weight:800;max-width:220px;color:var(--muted)}
+.bubble.one{left:-10px;top:50px}.bubble.two{right:-20px;top:180px}.bubble.three{left:0;bottom:60px}
+.hotspotArea{position:relative;width:560px;height:390px;background:#fff;border-radius:32px;padding:24px;box-shadow:var(--shadow)}
+.mockCv{height:100%;border-radius:22px;background:#f8f9ff;padding:20px;border:1px solid #e9ecfa}
+.line{height:12px;background:#dfe4f6;border-radius:999px;margin:14px 0}.line.w70{width:70%}.line.w50{width:50%}.line.w85{width:85%}.line.accent{width:56%;height:16px;background:linear-gradient(90deg,var(--violet),var(--pink))}
+.hotspot{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--violet);display:flex;justify-content:center;align-items:center;color:#fff;font-weight:900;cursor:pointer;animation:pulse 1.7s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(165,150,255,.15)}}
+button{border:none;padding:14px 20px;border-radius:999px;cursor:pointer;font-weight:800;background:var(--ink);color:#fff;transition:.25s;font-size:15px}
+button:hover{transform:translateY(-2px)}
+.secondary{background:#fff;color:var(--ink)}
+.ghost{background:#f2f3ff;color:var(--ink);margin:6px}
+.nav{position:fixed;left:24px;right:24px;bottom:24px;display:flex;justify-content:space-between;gap:14px;z-index:999}
+.modal{position:fixed;inset:0;background:rgba(22,33,61,.45);display:none;justify-content:center;align-items:center;z-index:9999;backdrop-filter:blur(4px)}
+.modal.active{display:flex}
+.modalBox{width:min(600px,90vw);background:#fff;padding:30px;border-radius:30px;box-shadow:0 30px 80px rgba(22,33,61,.28)}
+.quizOption{display:block;width:100%;margin:12px 0;text-align:left;background:#fff;color:var(--ink);border:2px solid #eef0ff;padding:16px;border-radius:18px;box-shadow:none}
+.quizOption.correct{border-color:var(--green);background:#effcf8}
+.quizOption.wrong{border-color:var(--red);background:#fff2f2}
+.feedbackText{font-weight:800;color:var(--ink);margin-top:12px}
+textarea{width:100%;padding:16px;border-radius:18px;border:2px solid #e5e9fb;font:inherit;resize:none;min-height:120px}
+.analysisBox{margin-top:18px;padding:18px;border-radius:18px;background:#f7f8ff;border-left:6px solid var(--violet);display:none;color:var(--muted);line-height:1.5}
+.analysisBox.active{display:block}
+.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.step{background:#fff;border-radius:22px;padding:18px;box-shadow:0 10px 24px rgba(22,33,61,.08);min-width:135px;text-align:center;font-weight:800}
+.arrow{font-size:28px;color:var(--violet)}
+.decisionCard{cursor:pointer}
+.decisionCard.selected{outline:4px solid rgba(165,150,255,.38);transform:translateY(-4px)}
+.timeline{display:grid;gap:14px}
+.timeItem{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start}
+.dot{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+.checklist{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.check{background:#fff;border-radius:22px;padding:18px;box-shadow:0 10px 24px rgba(22,33,61,.08);font-weight:800;text-align:center}
+.final{grid-template-columns:1fr;text-align:center}
+.final .lead{margin:auto;max-width:850px}
 
 @media(max-width:768px){
-
-body{
-overflow-x:hidden;
-overflow-y:auto;
+html,body{overflow:hidden}
+.app{height:100dvh}
+.topbar{left:12px;right:12px;top:10px;gap:10px}
+.brand{display:none}
+.counter{font-size:13px;padding:8px 11px}
+.slide{grid-template-columns:1fr;padding:88px 20px 96px;gap:22px;height:100dvh;overflow-y:auto}
+h1{font-size:32px;line-height:1.1}
+h2{font-size:28px;line-height:1.15}
+h3{font-size:20px}
+p{font-size:16px;line-height:1.48}
+.lead{font-size:18px}
+.grid2,.grid3,.checklist{grid-template-columns:1fr}
+.visual{min-height:auto}
+.avatarWrap{width:100%;height:240px}
+.avatar{width:170px;height:210px;font-size:78px}
+.bubble{display:none}
+.hotspotArea{width:100%;height:330px;padding:16px}
+.nav{left:12px;right:12px;bottom:12px}
+.nav button{flex:1;padding:13px 10px;font-size:14px}
+.card,.tile,.softPanel{padding:18px;border-radius:22px}
+.flow{flex-direction:column;align-items:stretch}
+.arrow{transform:rotate(90deg);align-self:center}
 }
-
-.slide{
-grid-template-columns:1fr;
-padding:120px 22px 140px;
-gap:24px;
-}
-
-.visual{
-min-height:auto;
-}
-
-.avatarWrap{
-width:100%;
-height:auto;
-display:flex;
-justify-content:center;
-}
-
-.avatar{
-position:relative;
-left:auto;
-transform:none;
-
-width:180px;
-height:220px;
-
-font-size:80px;
-}
-
-.bubble{
-display:none;
-}
-
-h1{
-font-size:34px;
-line-height:1.1;
-}
-
-h2{
-font-size:28px;
-line-height:1.15;
-}
-
-h3{
-font-size:20px;
-}
-
-p{
-font-size:16px;
-line-height:1.5;
-}
-
-.lead{
-font-size:18px;
-}
-
-.grid2,
-.grid3{
-grid-template-columns:1fr;
-}
-
-.hotspotArea{
-width:100%;
-height:auto;
-min-height:320px;
-}
-
-.nav{
-left:14px;
-right:14px;
-bottom:14px;
-}
-
-.nav button{
-flex:1;
-padding:14px;
-font-size:14px;
-}
-
-.topbar{
-left:14px;
-right:14px;
-top:12px;
-}
-
-.brand{
-display:none;
-}
-
-}
-
-/* QUIZ */
-
-.quizOption{
-display:block;
-width:100%;
-margin:12px 0;
-text-align:left;
-background:white;
-color:var(--ink);
-border:2px solid #eef0ff;
-padding:16px;
-border-radius:18px;
-}
-
-.correct{
-border-color:var(--green);
-background:#effcf8;
-}
-
-/* TEXTAREA */
-
-textarea{
-width:100%;
-padding:16px;
-border-radius:18px;
-border:2px solid #e5e9fb;
-font:inherit;
-resize:none;
-min-height:120px;
-}
-
-.analysisBox{
-margin-top:18px;
-padding:18px;
-border-radius:18px;
-background:#f7f8ff;
-border-left:6px solid var(--violet);
-display:none;
-}
-
-.analysisBox.active{
-display:block;
-}
-
 </style>
 </head>
-
 <body>
-
 <div class="app">
+  <div class="topbar">
+    <div class="brand">Mejora continua</div>
+    <div class="progressTrack"><div class="progressFill" id="progressFill"></div></div>
+    <div class="counter" id="counter">1 / 15</div>
+  </div>
 
-<div class="topbar">
-<div class="brand">Mejora continua</div>
+  <main class="stage" id="stage">
 
-<div class="progressTrack">
-<div class="progressFill" id="progressFill"></div>
-</div>
+    <!-- SLIDE 1 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">Unidad 4 · Gestión del proceso</span>
+        <h1>Mejora continua: ajustes estratégicos en el perfil</h1>
+        <p class="lead">Acompaña a Laura a convertir cada resultado del proceso de postulación en información útil para ajustar su hoja de vida, su entrevista y su gestión emocional.</p>
+        <button onclick="nextSlide()">Comenzar experiencia</button>
+      </div>
+      <div class="visual">
+        <div class="avatarWrap">
+          <div class="bubble one">“Cada proceso me muestra algo nuevo.”</div>
+          <div class="avatar">👩🏻‍💼</div>
+          <div class="bubble two">Laura observa su ruta profesional</div>
+          <div class="bubble three">Johanna guía la reflexión</div>
+        </div>
+      </div>
+    </section>
 
-<div class="counter" id="counter">
-1 / 15
-</div>
-</div>
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">Escena inicial</span>
+        <h2>El resultado no es el final</h2>
+        <p>Johanna le recuerda a Laura que el aprendizaje empieza cuando analiza lo que ocurrió: qué funcionó, qué faltó y qué puede ajustar.</p>
+        <div class="grid3">
+          <div class="tile"><span class="icon">🔍</span><h3>Revisar</h3><p class="small">Mirar el proceso con evidencia, no solo desde la emoción.</p></div>
+          <div class="tile"><span class="icon">🛠️</span><h3>Ajustar</h3><p class="small">Modificar lo que no comunica bien el valor profesional.</p></div>
+          <div class="tile"><span class="icon">🚀</span><h3>Evolucionar</h3><p class="small">Evitar repetir lo mismo y avanzar con intención.</p></div>
+        </div>
+      </div>
+      <div class="visual"><div class="card"><h3>Diálogo clave</h3><p>“Porque crecer profesionalmente no es un momento… es un proceso.”</p></div></div>
+    </section>
 
-<main class="stage" id="stage">
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">Concepto central</span>
+        <h2>¿Qué significa mejora continua?</h2>
+        <p>No es una idea general. Es una práctica para trabajar sobre el perfil después de cada intento.</p>
+        <div class="flow">
+          <div class="step">Intento</div><div class="arrow">→</div><div class="step">Resultado</div><div class="arrow">→</div><div class="step">Lectura</div><div class="arrow">→</div><div class="step">Ajuste</div>
+        </div>
+      </div>
+      <div class="visual"><div class="softPanel"><h3>Principio de la unidad</h3><p>Cada experiencia tiene algo que mostrarte: algo que fortalecer y algo que puedes hacer mejor la próxima vez.</p></div></div>
+    </section>
 
-<section class="slide">
+    <!-- SLIDE 4 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">Hotspots interactivos</span>
+        <h2>La hoja de vida no es una lista de funciones</h2>
+        <p>Haz clic en los puntos para descubrir qué partes puede ajustar Laura en su hoja de vida.</p>
+      </div>
+      <div class="visual">
+        <div class="hotspotArea">
+          <div class="mockCv"><div class="line accent"></div><div class="line w70"></div><div class="line w85"></div><br><div class="line w50"></div><div class="line w85"></div><div class="line w70"></div><br><div class="line w85"></div><div class="line w50"></div></div>
+          <div class="hotspot" style="left:80px;top:82px" onclick="openModal('Titular profesional','Debe comunicar con claridad el área, el enfoque y el valor que la persona puede aportar.')">1</div>
+          <div class="hotspot" style="right:98px;top:176px" onclick="openModal('Experiencia con impacto','No basta decir “apoyo procesos”. Es mejor mostrar qué cambió gracias al trabajo realizado.')">2</div>
+          <div class="hotspot" style="left:168px;bottom:84px" onclick="openModal('Evidencias concretas','Indicadores, logros, mejoras, optimizaciones o resultados hacen el perfil más relevante.')">3</div>
+        </div>
+      </div>
+    </section>
 
-<div>
+    <!-- SLIDE 5 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">Antes y después</span>
+        <h2>De función a impacto</h2>
+        <p>El cambio estratégico ocurre cuando la hoja de vida deja de describir tareas y empieza a mostrar resultados.</p>
+      </div>
+      <div class="visual"><div class="grid2" style="width:100%">
+        <div class="tile"><span class="icon">❌</span><h3>Antes</h3><p>“Apoyo procesos de formación.”</p><p class="small">Describe una acción, pero no muestra valor ni resultado.</p></div>
+        <div class="tile"><span class="icon">✅</span><h3>Después</h3><p>“Optimicé procesos de formación, mejorando la claridad de la ruta y la participación de los usuarios.”</p><p class="small">Muestra acción, mejora e impacto.</p></div>
+      </div></div>
+    </section>
 
-<span class="kicker">
-Unidad 4 · Gestión del proceso
-</span>
+    <!-- SLIDE 6 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">Simulación</span>
+        <h2>Convierte una función en logro</h2>
+        <p>Escribe una función de tu hoja de vida y pulsa analizar. El sistema te mostrará cómo mejorarla.</p>
+        <textarea id="cvInput" placeholder="Ejemplo: Apoyo reuniones, realizo informes o acompaño procesos..."></textarea>
+        <br><br><button onclick="analyzeCv()">Analizar mi frase</button>
+        <div id="analysisBox" class="analysisBox"></div>
+      </div>
+      <div class="visual"><div class="card"><h3>Fórmula sugerida</h3><p><strong>Verbo de acción + proceso + mejora/resultado + evidencia.</strong></p><p class="small">Ejemplo: Diseñé recursos de aprendizaje que facilitaron la comprensión de la ruta y fortalecieron la experiencia del usuario.</p></div></div>
+    </section>
 
-<h1>
-Mejora continua: ajustes estratégicos en el perfil
-</h1>
+    <!-- SLIDE 7 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">Ajustes en entrevistas</span>
+        <h2>La entrevista también se entrena</h2>
+        <p>Muchas personas tienen experiencia, pero no siempre logran organizar sus ideas en el momento de hablar.</p>
+        <div class="grid3">
+          <div class="tile"><span class="icon">🧭</span><h3>Narrativa</h3><p class="small">Ordenar la historia profesional para que tenga inicio, foco y cierre.</p></div>
+          <div class="tile"><span class="icon">🎙️</span><h3>Práctica</h3><p class="small">Ensayar preguntas frecuentes y mejorar la claridad de las respuestas.</p></div>
+          <div class="tile"><span class="icon">👁️</span><h3>Comunicación</h3><p class="small">Observar lenguaje verbal y no verbal para transmitir seguridad.</p></div>
+        </div>
+      </div>
+      <div class="visual"><div class="avatarWrap"><div class="avatar">👩🏼‍🏫</div><div class="bubble two">“Practicar también es mejorar.”</div></div></div>
+    </section>
 
-<p class="lead">
-Acompaña a Laura a convertir cada resultado del proceso de postulación en información útil para ajustar su hoja de vida, entrevista y gestión emocional.
-</p>
+    <!-- SLIDE 8 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">Quiz rápido</span>
+        <h2>¿Cuál respuesta comunica mejor valor?</h2>
+        <p>Selecciona la opción más estratégica para una entrevista.</p>
+        <button class="quizOption" onclick="quiz(this,false,'Esta respuesta es muy general. No muestra evidencia ni impacto.')">Soy responsable y me gusta aprender.</button>
+        <button class="quizOption" onclick="quiz(this,true,'Correcto. Esta respuesta conecta competencia, acción e impacto.')">He fortalecido procesos de aprendizaje al organizar recursos claros y mejorar la experiencia de los usuarios.</button>
+        <button class="quizOption" onclick="quiz(this,false,'Esta respuesta se queda en la intención, pero no demuestra resultados.')">Quiero crecer profesionalmente y tener más oportunidades.</button>
+        <div id="quizFeedback" class="feedbackText"></div>
+      </div>
+      <div class="visual"><div class="softPanel"><h3>Pista</h3><p>Una buena respuesta no solo dice cómo eres. Muestra cómo aportas.</p></div></div>
+    </section>
 
-<button onclick="nextSlide()">
-Comenzar experiencia
-</button>
+    <!-- SLIDE 9 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">Decisión narrativa</span>
+        <h2>Laura recibió un “no”. ¿Qué debería hacer?</h2>
+        <p>Elige una ruta. La decisión cambia el tipo de feedback que recibe.</p>
+        <div class="grid2">
+          <div class="tile decisionCard" onclick="decision(this,'evitar')"><span class="icon">🙈</span><h3>Evitar revisar</h3><p class="small">Pensar que el resultado solo confirma que no era suficiente.</p></div>
+          <div class="tile decisionCard" onclick="decision(this,'aprender')"><span class="icon">🧠</span><h3>Analizar el proceso</h3><p class="small">Identificar señales, ajustar y preparar mejor el siguiente intento.</p></div>
+        </div>
+        <div id="decisionFeedback" class="analysisBox"></div>
+      </div>
+      <div class="visual"><div class="card"><h3>Idea clave</h3><p>Lo que sientes es válido, pero no tiene que determinar tu siguiente paso.</p></div></div>
+    </section>
 
-</div>
+    <!-- SLIDE 10 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">Gestión emocional</span>
+        <h2>Postularse también es un proceso emocional</h2>
+        <p>El rechazo, la espera y la incertidumbre pueden generar frustración, ansiedad o desmotivación.</p>
+        <div class="grid3">
+          <div class="tile"><span class="icon">🌧️</span><h3>Frustración</h3><p class="small">Aparece cuando el esfuerzo no produce el resultado esperado.</p></div>
+          <div class="tile"><span class="icon">⏳</span><h3>Ansiedad</h3><p class="small">Surge ante la espera, la incertidumbre o la falta de respuesta.</p></div>
+          <div class="tile"><span class="icon">🔋</span><h3>Desmotivación</h3><p class="small">Puede aparecer cuando el proceso se percibe como desgaste.</p></div>
+        </div>
+      </div>
+      <div class="visual"><div class="softPanel"><h3>No se trata de no sentir</h3><p>Se trata de reconocer lo que pasa y evitar que eso defina la siguiente acción.</p></div></div>
+    </section>
 
-<div class="visual">
+    <!-- SLIDE 11 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">Interacción</span>
+        <h2>Haz clic según lo que suele pasar</h2>
+        <p>Selecciona una emoción para ver una acción concreta de regulación.</p>
+        <button class="ghost" onclick="openModal('Frustración','Pausa y separa el resultado de tu valor personal. Luego identifica una mejora concreta: CV, entrevista o búsqueda.')">Frustración</button>
+        <button class="ghost" onclick="openModal('Ansiedad','Define una ventana de revisión. Evita actualizar el correo cada minuto y enfoca energía en una acción preparatoria.')">Ansiedad</button>
+        <button class="ghost" onclick="openModal('Desmotivación','Reduce el objetivo: una mejora pequeña, una postulación mejor elegida o una práctica de entrevista puede reactivar el avance.')">Desmotivación</button>
+      </div>
+      <div class="visual"><div class="avatarWrap"><div class="avatar">👩🏻‍💼</div><div class="bubble one">Reconocer</div><div class="bubble two">Regular</div><div class="bubble three">Actuar</div></div></div>
+    </section>
 
-<div class="avatarWrap">
+    <!-- SLIDE 12 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">Método práctico</span>
+        <h2>La bitácora de mejora continua</h2>
+        <p>Después de cada proceso, Laura registra información para no repetir lo mismo de manera automática.</p>
+      </div>
+      <div class="visual"><div class="softPanel timeline">
+        <div class="timeItem"><div class="dot">1</div><div><h3>Qué ocurrió</h3><p>Resultado, etapa alcanzada y señales recibidas.</p></div></div>
+        <div class="timeItem"><div class="dot">2</div><div><h3>Qué aprendí</h3><p>Aspectos técnicos, comunicativos o emocionales por revisar.</p></div></div>
+        <div class="timeItem"><div class="dot">3</div><div><h3>Qué ajusto</h3><p>Una acción concreta para la próxima postulación.</p></div></div>
+      </div></div>
+    </section>
 
-<div class="bubble one">
-“Cada proceso me muestra algo nuevo.”
-</div>
+    <!-- SLIDE 13 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">Mini plan</span>
+        <h2>Construye tu siguiente ajuste</h2>
+        <p>Elige el foco de mejora para el próximo intento.</p>
+        <div class="grid3">
+          <div class="tile decisionCard" onclick="plan(this,'cv')"><span class="icon">📄</span><h3>Hoja de vida</h3><p class="small">Reescribir funciones como logros con impacto.</p></div>
+          <div class="tile decisionCard" onclick="plan(this,'entrevista')"><span class="icon">🎤</span><h3>Entrevista</h3><p class="small">Practicar respuestas y cerrar ideas con claridad.</p></div>
+          <div class="tile decisionCard" onclick="plan(this,'emocion')"><span class="icon">💛</span><h3>Emoción</h3><p class="small">Regular la espera, el rechazo y la incertidumbre.</p></div>
+        </div>
+        <div id="planFeedback" class="analysisBox"></div>
+      </div>
+      <div class="visual"><div class="card"><h3>Regla de oro</h3><p>Un buen plan no intenta cambiar todo al mismo tiempo. Define un ajuste posible y medible.</p></div></div>
+    </section>
 
-<div class="avatar">
-👩🏻‍💼
-</div>
+    <!-- SLIDE 14 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">Síntesis</span>
+        <h2>El ciclo completo</h2>
+        <p>La mejora continua conecta técnica, comunicación y autocuidado.</p>
+        <div class="flow"><div class="step">CV claro</div><div class="arrow">→</div><div class="step">Entrevista preparada</div><div class="arrow">→</div><div class="step">Emoción regulada</div><div class="arrow">→</div><div class="step">Nuevo intento</div></div>
+      </div>
+      <div class="visual"><div class="softPanel"><h3>Johanna concluye</h3><p>“Cuando ves cada intento como una oportunidad de ajuste, dejas de repetir lo mismo y empiezas a evolucionar.”</p></div></div>
+    </section>
 
-<div class="bubble two">
-Laura observa su ruta profesional
-</div>
+    <!-- SLIDE 15 -->
+    <section class="slide final">
+      <div>
+        <span class="kicker">Cierre</span>
+        <h2>Tu perfil no se termina: se fortalece</h2>
+        <p class="lead">Cada proceso te entrega información. La clave está en convertir esa información en decisiones concretas para avanzar con más claridad, seguridad y estrategia.</p>
+        <div class="checklist">
+          <div class="check">Revisar evidencias</div>
+          <div class="check">Ajustar el perfil</div>
+          <div class="check">Practicar la narrativa</div>
+          <div class="check">Regular emociones</div>
+        </div>
+        <br><button onclick="goToSlide(0)">Reiniciar experiencia</button>
+      </div>
+    </section>
 
-<div class="bubble three">
-Johanna guía la reflexión
-</div>
+  </main>
 
-</div>
+  <div class="nav">
+    <button class="secondary" onclick="prevSlide()">← Atrás</button>
+    <button onclick="nextSlide()">Siguiente →</button>
+  </div>
 
-</div>
-
-</section>
-
-</main>
-
-<div class="nav">
-
-<button class="secondary" onclick="prevSlide()">
-← Atrás
-</button>
-
-<button onclick="nextSlide()">
-Siguiente →
-</button>
-
-</div>
-
-<div class="modal" id="modal">
-
-<div class="modalBox">
-
-<h3 id="modalTitle"></h3>
-
-<p id="modalText"></p>
-
-<br>
-
-<button onclick="closeModal()">
-Cerrar
-</button>
-
-</div>
-
-</div>
-
+  <div class="modal" id="modal">
+    <div class="modalBox">
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <br>
+      <button onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
 </div>
 
 <script>
-
 let current = 0;
-
 const slides = document.querySelectorAll('.slide');
-
 const stage = document.getElementById('stage');
-
 const progressFill = document.getElementById('progressFill');
-
 const counter = document.getElementById('counter');
 
 function update(){
-
-stage.style.transform =
-`translateX(-${current * 100}vw)`;
-
-progressFill.style.width =
-`${((current+1)/slides.length)*100}%`;
-
-counter.textContent =
-`${current+1} / ${slides.length}`;
-
+  stage.style.transform = `translateX(-${current * 100}vw)`;
+  progressFill.style.width = `${((current+1)/slides.length)*100}%`;
+  counter.textContent = `${current+1} / ${slides.length}`;
 }
-
-function nextSlide(){
-
-if(current < slides.length-1){
-
-current++;
-
-update();
-
-}
-
-}
-
-function prevSlide(){
-
-if(current > 0){
-
-current--;
-
-update();
-
-}
-
-}
+function nextSlide(){ if(current < slides.length-1){ current++; update(); } }
+function prevSlide(){ if(current > 0){ current--; update(); } }
+function goToSlide(n){ current=n; update(); }
 
 function openModal(title,text){
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalText').textContent = text;
+  document.getElementById('modal').classList.add('active');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('active'); }
 
-document.getElementById('modalTitle').textContent = title;
-
-document.getElementById('modalText').textContent = text;
-
-document.getElementById('modal').classList.add('active');
-
+function analyzeCv(){
+  const input = document.getElementById('cvInput').value.trim();
+  const box = document.getElementById('analysisBox');
+  if(input.length < 8){
+    box.innerHTML = '<strong>Escribe una función primero.</strong><br>Luego intenta convertirla en una frase con impacto.';
+  }else{
+    box.innerHTML = '<strong>Recomendación:</strong><br>Tu frase puede fortalecerse si agregas resultado, mejora o evidencia. Prueba esta estructura: <em>“Fortalecí/optimicé/diseñé ' + input.toLowerCase() + ' para mejorar la claridad, la eficiencia o la experiencia de los usuarios.”</em>';
+  }
+  box.classList.add('active');
 }
 
-function closeModal(){
-
-document.getElementById('modal').classList.remove('active');
-
+function quiz(btn,isCorrect,msg){
+  document.querySelectorAll('.quizOption').forEach(b=>b.classList.remove('correct','wrong'));
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  document.getElementById('quizFeedback').textContent = msg;
 }
 
-/* SWIPE CELULAR */
+function decision(card,type){
+  document.querySelectorAll('.decisionCard').forEach(c=>c.classList.remove('selected'));
+  card.classList.add('selected');
+  const box = document.getElementById('decisionFeedback');
+  if(type === 'aprender'){
+    box.innerHTML = '<strong>Ruta estratégica:</strong><br>Laura transforma el “no” en información: revisa su hoja de vida, identifica qué preguntas le costaron y define un ajuste para el siguiente proceso.';
+  }else{
+    box.innerHTML = '<strong>Ruta de bloqueo:</strong><br>Evitar revisar protege momentáneamente, pero impide aprender. El proceso puede repetirse sin cambios.';
+  }
+  box.classList.add('active');
+}
+
+function plan(card,type){
+  document.querySelectorAll('.decisionCard').forEach(c=>c.classList.remove('selected'));
+  card.classList.add('selected');
+  const box = document.getElementById('planFeedback');
+  const plans = {
+    cv:'<strong>Plan CV:</strong><br>Selecciona tres funciones y conviértelas en logros con evidencia de impacto.',
+    entrevista:'<strong>Plan entrevista:</strong><br>Graba una respuesta de dos minutos, identifica repeticiones y mejora el cierre.',
+    emocion:'<strong>Plan emocional:</strong><br>Define una rutina posterior a cada postulación: registrar, pausar y elegir una acción concreta.'
+  };
+  box.innerHTML = plans[type];
+  box.classList.add('active');
+}
 
 let startX = 0;
-
-document.addEventListener('touchstart', e => {
-
-startX = e.touches[0].clientX;
-
-});
-
+document.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
 document.addEventListener('touchend', e => {
-
-let endX = e.changedTouches[0].clientX;
-
-if(startX - endX > 50){
-nextSlide();
-}
-
-if(endX - startX > 50){
-prevSlide();
-}
-
+  let endX = e.changedTouches[0].clientX;
+  if(startX - endX > 50) nextSlide();
+  if(endX - startX > 50) prevSlide();
 });
-
+window.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') nextSlide();
+  if(e.key==='ArrowLeft') prevSlide();
+  if(e.key==='Escape') closeModal();
+});
 update();
-
 </script>
-
 </body>
 </html>
