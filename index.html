@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mejora continua</title>
+
+<style>
+
+:root{
+--bg:#eff2fb;
+--ink:#16213d;
+--muted:#5f6c8f;
+--violet:#a596ff;
+--pink:#eb96ff;
+--green:#55c7a2;
+--shadow:0 18px 45px rgba(22,33,61,.12);
+}
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Inter, Arial, sans-serif;
+background:radial-gradient(circle at top left,#ffffff 0%,var(--bg) 45%,#e7eafe 100%);
+color:var(--ink);
+
+overflow-x:hidden;
+overflow-y:auto;
+}
+
+.app{
+width:100vw;
+min-height:100vh;
+position:relative;
+overflow:hidden;
+}
+
+/* TOPBAR */
+
+.topbar{
+position:fixed;
+top:18px;
+left:24px;
+right:24px;
+z-index:999;
+
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.brand{
+font-weight:800;
+background:rgba(255,255,255,.75);
+padding:10px 16px;
+border-radius:999px;
+box-shadow:0 6px 20px rgba(22,33,61,.08);
+}
+
+.progressTrack{
+height:10px;
+flex:1;
+background:rgba(255,255,255,.8);
+border-radius:999px;
+overflow:hidden;
+}
+
+.progressFill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,var(--violet),var(--pink));
+transition:.4s;
+}
+
+.counter{
+font-weight:700;
+background:rgba(255,255,255,.75);
+padding:10px 14px;
+border-radius:999px;
+}
+
+/* SLIDES */
+
+.stage{
+display:flex;
+transition:transform .7s cubic-bezier(.22,1,.36,1);
+}
+
+.slide{
+min-width:100vw;
+min-height:100vh;
+
+padding:120px 78px 120px;
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.kicker{
+display:inline-block;
+padding:10px 14px;
+background:#fff;
+border-radius:999px;
+font-size:14px;
+font-weight:700;
+box-shadow:0 8px 24px rgba(22,33,61,.08);
+}
+
+h1{
+font-size:54px;
+line-height:1.05;
+margin:18px 0;
+}
+
+h2{
+font-size:42px;
+line-height:1.1;
+margin-bottom:18px;
+}
+
+h3{
+font-size:24px;
+}
+
+p{
+font-size:18px;
+line-height:1.6;
+color:var(--muted);
+}
+
+.lead{
+font-size:22px;
+}
+
+/* CARDS */
+
+.card,
+.tile,
+.softPanel{
+background:white;
+border-radius:28px;
+padding:24px;
+box-shadow:var(--shadow);
+}
+
+.grid3{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+margin-top:24px;
+}
+
+.grid2{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+margin-top:24px;
+}
+
+.tile{
+transition:.3s;
+}
+
+.tile:hover{
+transform:translateY(-5px);
+}
+
+.icon{
+font-size:40px;
+display:block;
+margin-bottom:12px;
+}
+
+.small{
+font-size:15px;
+line-height:1.5;
+}
+
+/* AVATAR */
+
+.visual{
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.avatarWrap{
+position:relative;
+width:360px;
+height:420px;
+}
+
+.avatar{
+position:absolute;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+
+width:240px;
+height:300px;
+
+border-radius:120px 120px 40px 40px;
+
+background:linear-gradient(180deg,#fff,#f5f6ff);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:110px;
+
+box-shadow:var(--shadow);
+
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{
+transform:translate(-50%,-10px);
+}
+}
+
+.bubble{
+position:absolute;
+background:white;
+padding:14px 18px;
+border-radius:22px;
+box-shadow:var(--shadow);
+font-size:14px;
+font-weight:700;
+max-width:220px;
+}
+
+.bubble.one{
+left:-10px;
+top:50px;
+}
+
+.bubble.two{
+right:-20px;
+top:180px;
+}
+
+.bubble.three{
+left:0;
+bottom:60px;
+}
+
+/* HOTSPOTS */
+
+.hotspotArea{
+position:relative;
+width:560px;
+height:390px;
+
+background:white;
+
+border-radius:32px;
+
+padding:24px;
+
+box-shadow:var(--shadow);
+}
+
+.mockCv{
+height:100%;
+border-radius:22px;
+background:#f8f9ff;
+padding:20px;
+}
+
+.line{
+height:12px;
+background:#dfe4f6;
+border-radius:999px;
+margin:14px 0;
+}
+
+.line.w70{width:70%;}
+.line.w50{width:50%;}
+.line.w85{width:85%;}
+
+.hotspot{
+position:absolute;
+width:34px;
+height:34px;
+border-radius:50%;
+
+background:var(--violet);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+color:white;
+font-weight:900;
+
+cursor:pointer;
+
+animation:pulse 1.7s infinite;
+}
+
+@keyframes pulse{
+50%{
+box-shadow:0 0 0 14px rgba(165,150,255,.15);
+}
+}
+
+/* BUTTONS */
+
+button{
+border:none;
+padding:14px 20px;
+border-radius:999px;
+cursor:pointer;
+
+font-weight:800;
+
+background:var(--ink);
+color:white;
+
+transition:.25s;
+}
+
+button:hover{
+transform:translateY(-2px);
+}
+
+.secondary{
+background:white;
+color:var(--ink);
+}
+
+.ghost{
+background:#f2f3ff;
+color:var(--ink);
+}
+
+/* NAV */
+
+.nav{
+position:fixed;
+left:24px;
+right:24px;
+bottom:24px;
+
+display:flex;
+justify-content:space-between;
+
+z-index:999;
+}
+
+/* MODAL */
+
+.modal{
+position:fixed;
+inset:0;
+
+background:rgba(22,33,61,.45);
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+z-index:9999;
+}
+
+.modal.active{
+display:flex;
+}
+
+.modalBox{
+width:min(600px,90vw);
+
+background:white;
+
+padding:30px;
+
+border-radius:30px;
+
+box-shadow:0 30px 80px rgba(22,33,61,.28);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+body{
+overflow-x:hidden;
+overflow-y:auto;
+}
+
+.slide{
+grid-template-columns:1fr;
+padding:120px 22px 140px;
+gap:24px;
+}
+
+.visual{
+min-height:auto;
+}
+
+.avatarWrap{
+width:100%;
+height:auto;
+display:flex;
+justify-content:center;
+}
+
+.avatar{
+position:relative;
+left:auto;
+transform:none;
+
+width:180px;
+height:220px;
+
+font-size:80px;
+}
+
+.bubble{
+display:none;
+}
+
+h1{
+font-size:34px;
+line-height:1.1;
+}
+
+h2{
+font-size:28px;
+line-height:1.15;
+}
+
+h3{
+font-size:20px;
+}
+
+p{
+font-size:16px;
+line-height:1.5;
+}
+
+.lead{
+font-size:18px;
+}
+
+.grid2,
+.grid3{
+grid-template-columns:1fr;
+}
+
+.hotspotArea{
+width:100%;
+height:auto;
+min-height:320px;
+}
+
+.nav{
+left:14px;
+right:14px;
+bottom:14px;
+}
+
+.nav button{
+flex:1;
+padding:14px;
+font-size:14px;
+}
+
+.topbar{
+left:14px;
+right:14px;
+top:12px;
+}
+
+.brand{
+display:none;
+}
+
+}
+
+/* QUIZ */
+
+.quizOption{
+display:block;
+width:100%;
+margin:12px 0;
+text-align:left;
+background:white;
+color:var(--ink);
+border:2px solid #eef0ff;
+padding:16px;
+border-radius:18px;
+}
+
+.correct{
+border-color:var(--green);
+background:#effcf8;
+}
+
+/* TEXTAREA */
+
+textarea{
+width:100%;
+padding:16px;
+border-radius:18px;
+border:2px solid #e5e9fb;
+font:inherit;
+resize:none;
+min-height:120px;
+}
+
+.analysisBox{
+margin-top:18px;
+padding:18px;
+border-radius:18px;
+background:#f7f8ff;
+border-left:6px solid var(--violet);
+display:none;
+}
+
+.analysisBox.active{
+display:block;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="topbar">
+<div class="brand">Mejora continua</div>
+
+<div class="progressTrack">
+<div class="progressFill" id="progressFill"></div>
+</div>
+
+<div class="counter" id="counter">
+1 / 15
+</div>
+</div>
+
+<main class="stage" id="stage">
+
+<section class="slide">
+
+<div>
+
+<span class="kicker">
+Unidad 4 · Gestión del proceso
+</span>
+
+<h1>
+Mejora continua: ajustes estratégicos en el perfil
+</h1>
+
+<p class="lead">
+Acompaña a Laura a convertir cada resultado del proceso de postulación en información útil para ajustar su hoja de vida, entrevista y gestión emocional.
+</p>
+
+<button onclick="nextSlide()">
+Comenzar experiencia
+</button>
+
+</div>
+
+<div class="visual">
+
+<div class="avatarWrap">
+
+<div class="bubble one">
+“Cada proceso me muestra algo nuevo.”
+</div>
+
+<div class="avatar">
+👩🏻‍💼
+</div>
+
+<div class="bubble two">
+Laura observa su ruta profesional
+</div>
+
+<div class="bubble three">
+Johanna guía la reflexión
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<div class="nav">
+
+<button class="secondary" onclick="prevSlide()">
+← Atrás
+</button>
+
+<button onclick="nextSlide()">
+Siguiente →
+</button>
+
+</div>
+
+<div class="modal" id="modal">
+
+<div class="modalBox">
+
+<h3 id="modalTitle"></h3>
+
+<p id="modalText"></p>
+
+<br>
+
+<button onclick="closeModal()">
+Cerrar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let current = 0;
+
+const slides = document.querySelectorAll('.slide');
+
+const stage = document.getElementById('stage');
+
+const progressFill = document.getElementById('progressFill');
+
+const counter = document.getElementById('counter');
+
+function update(){
+
+stage.style.transform =
+`translateX(-${current * 100}vw)`;
+
+progressFill.style.width =
+`${((current+1)/slides.length)*100}%`;
+
+counter.textContent =
+`${current+1} / ${slides.length}`;
+
+}
+
+function nextSlide(){
+
+if(current < slides.length-1){
+
+current++;
+
+update();
+
+}
+
+}
+
+function prevSlide(){
+
+if(current > 0){
+
+current--;
+
+update();
+
+}
+
+}
+
+function openModal(title,text){
+
+document.getElementById('modalTitle').textContent = title;
+
+document.getElementById('modalText').textContent = text;
+
+document.getElementById('modal').classList.add('active');
+
+}
+
+function closeModal(){
+
+document.getElementById('modal').classList.remove('active');
+
+}
+
+/* SWIPE CELULAR */
+
+let startX = 0;
+
+document.addEventListener('touchstart', e => {
+
+startX = e.touches[0].clientX;
+
+});
+
+document.addEventListener('touchend', e => {
+
+let endX = e.changedTouches[0].clientX;
+
+if(startX - endX > 50){
+nextSlide();
+}
+
+if(endX - startX > 50){
+prevSlide();
+}
+
+});
+
+update();
+
+</script>
+
+</body>
+</html>
